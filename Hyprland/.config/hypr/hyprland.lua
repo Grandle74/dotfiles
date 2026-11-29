@@ -101,7 +101,7 @@ hl.config({
 	},
 
 	decoration = {
-		rounding = 5,
+		rounding = 12,
 		blur = {
 			enabled = true,
 			size = 6, -- Bumped from 3 for a softer Android blur
@@ -276,9 +276,11 @@ hl.bind(mainMod .. " + Q", hl.dsp.window.close(), { description = "Close Active 
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }), { description = "Toggle Fullscreen" })
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.float({ action = "toggle" }), { description = "Toggle Floating" })
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.window.pseudo(), { description = "Toggle Pseudo Tiling" })
-hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(
-    "hyprctl dispatch 'hl.dsp.layout(\"togglesplit\")'"
-), { description = "Toggle Split Orientation" })
+hl.bind(
+	mainMod .. " + C",
+	hl.dsp.exec_cmd("hyprctl dispatch 'hl.dsp.layout(\"togglesplit\")'"),
+	{ description = "Toggle Split Orientation" }
+)
 
 -- Move focus with Win + Arrow Keys
 hl.bind(mainMod .. " + Left", hl.dsp.focus({ direction = "l" }), { description = "Focus Left" })
