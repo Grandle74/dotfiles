@@ -1,0 +1,46 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "padding": { "right": 4 }
+    },
+    "display": {
+        "separator": "   ",
+        "key": { "width": 18 },
+    },
+    "modules": [
+        { "type": "custom",   "format": "{#keys}\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\u001b[0m" },
+        { "type": "title",    "key": "{#keys}\u2502\u001b[0m \uF007 user      {#keys}\u2502\u001b[0m", "format": "{1}" },
+        { "type": "title",    "key": "{#keys}\u2502\u001b[0m 󰇅 hname     {#keys}\u2502\u001b[0m", "format": "{2}" },
+        { "type": "os",       "key": "{#keys}\u2502\u001b[0m  distro    {#keys}\u2502\u001b[0m" },
+        { "type": "command", "key": "{#keys}│\u001b[0m \uF17C kernel    {#keys}│\u001b[0m", "text": "case $(uname -s) in Linux) uname -sr;; esac" },
+        { "type": "command", "key": "{#keys}│\u001b[0m \uF30C kernel    {#keys}│\u001b[0m", "text": "case $(uname -s) in *BSD|DragonFly) uname -sr;; esac" },
+        { "type": "wm",       "key": "{#keys}\u2502\u001b[0m   wm       {#keys}\u2502\u001b[0m" },
+        { "type": "terminal", "key": "{#keys}\u2502\u001b[0m   term     {#keys}\u2502\u001b[0m" },
+        { "type": "shell",    "key": "{#keys}\u2502\u001b[0m  shell     {#keys}\u2502\u001b[0m" },
+        {
+          "type": "command",
+          "key": "{#keys}\u2502\u001b[0m  bdate     {#keys}\u2502\u001b[0m",
+          "text": "b=$(stat -c %W / 2>/dev/null); case \"$b\" in ''|0|*[!0-9]*) b=$(stat -f %B / 2>/dev/null);; esac; case \"$b\" in ''|0|*[!0-9]*) exit 0;; esac; days=$(( ($(date +%s) - b) / 86400 )); [ \"$days\" -ge 0 ] || exit 0; printf '%s (\\033[32m%s\\033[0m days)\\n' \"$(date -d \"@$b\" +%Y-%m-%d 2>/dev/null || date -r \"$b\" +%Y-%m-%d 2>/dev/null)\" \"$days\""
+        },
+        { "type": "uptime",   "key": "{#keys}\u2502\u001b[0m  uptime    {#keys}\u2502\u001b[0m", "format": "\u001b[32m{2}\u001b[0m hr, \u001b[32m{3}\u001b[0m min" },
+        {
+          "type": "command",
+          "key": "{#keys}\u2502\u001b[0m 󰏗 pkgs      {#keys}\u2502\u001b[0m",
+          "text": "count=''; if command -v rpm >/dev/null 2>&1; then count=$(rpm -qa --nosignature --queryformat '.' | wc -c); elif command -v dpkg-query >/dev/null 2>&1; then count=$(dpkg-query -f '${binary:Package}\\n' -W 2>/dev/null | wc -l); elif command -v pacman >/dev/null 2>&1; then count=$(pacman -Qq 2>/dev/null | wc -l); elif command -v apk >/dev/null 2>&1; then count=$(apk info 2>/dev/null | wc -l); elif command -v xbps-query >/dev/null 2>&1; then count=$(xbps-query -l 2>/dev/null | wc -l); elif command -v pkg >/dev/null 2>&1; then count=$(pkg query %n 2>/dev/null | wc -l); elif command -v pkg_info >/dev/null 2>&1; then count=$(pkg_info -q -a 2>/dev/null | wc -l); fi; printf '\\033[32m%s\\033[0m pkgs\\n' \"${count:-0}\""
+        },
+        {
+          "type": "command",
+          "key": "{#keys}│\u001b[0m 󰏖 flatpak   {#keys}│\u001b[0m",
+          "text": "case $(uname -s) in Linux) command -v flatpak >/dev/null 2>&1 || exit 0; n=$(flatpak list --app 2>/dev/null | wc -l | tr -d ' '); [ \"$n\" -gt 0 ] && printf '\\033[32m%s\\033[0m apps\\n' \"$n\";; esac"
+        },
+        { "type": "custom",   "format": "{#keys}\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\u001b[0m" },
+        { "type": "host",     "key": "{#keys}\u2502\u001b[0m PC          {#keys}\u2502\u001b[0m", "format": "{5}" },
+        { "type": "cpu",      "key": "{#keys}\u2502\u001b[0m \u251c 󰍛 cpu     {#keys}\u2502\u001b[0m", "showPeCoreCount": true },
+        { "type": "disk",     "key": "{#keys}\u2502\u001b[0m \u251c 󰉉 disk    {#keys}\u2502\u001b[0m", "folders": "/" },
+        { "type": "memory",   "key": "{#keys}\u2502\u001b[0m \u251c   mem    {#keys}\u2502\u001b[0m" },
+        { "type": "gpu",      "key": "{#keys}\u2502\u001b[0m \u251c 󰢮 gpu     {#keys}\u2502\u001b[0m", "format": "{1} {2}" },
+        { "type": "monitor",  "key": "{#keys}\u2502\u001b[0m \u2514  disp    {#keys}\u2502\u001b[0m", "format": "{1}x{2}" },
+        { "type": "colors",   "key": "{#keys}\u2502\u001b[0m  colors    {#keys}\u2502\u001b[0m", "symbol": "circle" },
+        { "type": "custom",   "format": "{#keys}\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\u001b[0m" }
+    ]
+}
