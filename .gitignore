@@ -1,0 +1,53 @@
+# Crash reports, bug dumps & logs
+*.log
+*.log.*
+*.crash
+*.dmp
+*.mdmp
+core
+core.*
+*.core
+hyprlandCrashReport*
+hs_err_pid*
+replay_pid*
+
+# Runtime, state & cache files
+*.pid
+*.sock
+*.lock
+.cache/
+Wal/.cache/
+
+# Backups, patches & temporary files
+*~
+*.bak
+*.backup
+*.old
+*.orig
+*.rej
+*.tmp
+*.temp
+
+# Editor swap, lock & IDE files
+*.swp
+*.swo
+*.swn
+.#*
+#*#
+.vscode/
+.idea/
+
+# Python / Lua artifacts (Pywal, Pypr, Hyprland Lua configs)
+__pycache__/
+*.py[cod]
+*$py.class
+*.luac
+
+# OS & file manager metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+.directory
+
+#MouseCursor
+MouseCursor/
